@@ -22,5 +22,8 @@ RUN apk add --no-cache bash
 WORKDIR /app
 COPY --from=builder /app/main /app/main
 COPY --from=dashboard-builder /app/apps/dashboard/dist /app/apps/dashboard/dist
+
+RUN mkdir -p /app/updates
+
 EXPOSE 3000
 CMD ["/app/main"]
